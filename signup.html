@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up — OS ZA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap');
+    </style>
+    <link rel="stylesheet" href="styles/osza.css">
+</head>
+
+<body class="bg-[#F5EDFF] min-h-screen flex flex-col justify-between px-4 py-6">
+    <div class="max-w-7xl w-full mx-auto">
+        <a href="index.html" class="inline-flex items-center gap-2 font-bold text-xl text-gray-900 hover:text-purple-700 transition">
+            <span>OS ZA<sup>&reg;</sup></span>
+        </a>
+    </div>
+
+    <div class="flex-1 flex items-center justify-center py-8">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-purple-100 p-8 sm:p-10">
+            <h1 class="text-3xl font-bold text-center text-gray-900 mb-1.5">Create Account</h1>
+            <p class="text-center text-sm text-gray-500 mb-6">Join OS ZA for a personalized shopping experience</p>
+
+            <div id="signup-feedback" class="hidden mb-4 rounded-xl px-4 py-3 text-sm font-medium"></div>
+
+            <form id="signup-form" class="flex flex-col gap-4" novalidate>
+                <div>
+                    <label for="signup-name" class="block text-xs font-semibold text-gray-600 mb-1.5">Full Name</label>
+                    <input
+                        id="signup-name"
+                        type="text"
+                        placeholder="Your full name"
+                        autocomplete="name"
+                        class="w-full border border-gray-300 rounded-xl p-3 text-sm outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition name">
+                </div>
+
+                <div>
+                    <label for="signup-email" class="block text-xs font-semibold text-gray-600 mb-1.5">Email Address</label>
+                    <input
+                        id="signup-email"
+                        type="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        class="w-full border border-gray-300 rounded-xl p-3 text-sm outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition email">
+                </div>
+
+                <div>
+                    <label for="signup-password" class="block text-xs font-semibold text-gray-600 mb-1.5">Password (min 6 characters)</label>
+                    <div class="relative">
+                        <input
+                            id="signup-password"
+                            type="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            class="w-full border border-gray-300 rounded-xl p-3 pr-11 text-sm outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition password">
+                        <button type="button" aria-label="Toggle password visibility"
+                            class="toggle-password absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-purple-700 cursor-pointer p-1"
+                            data-target="signup-password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="signup-confirm" class="block text-xs font-semibold text-gray-600 mb-1.5">Confirm Password</label>
+                    <div class="relative">
+                        <input
+                            id="signup-confirm"
+                            type="password"
+                            placeholder="Re-enter your password"
+                            autocomplete="new-password"
+                            class="w-full border border-gray-300 rounded-xl p-3 pr-11 text-sm outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-100 transition confirm-password">
+                        <button type="button" aria-label="Toggle confirm password visibility"
+                            class="toggle-password absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-purple-700 cursor-pointer p-1"
+                            data-target="signup-confirm">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="signup-btn mt-2 bg-purple-600 text-white font-semibold py-3 rounded-xl hover:bg-purple-700 shadow-xs transition cursor-pointer">
+                    Sign Up
+                </button>
+
+                <p class="text-center text-sm text-gray-600 mt-2">
+                    Already have an account?
+                    <a href="login.html" class="text-purple-600 font-semibold hover:underline">
+                        Login
+                    </a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <p class="text-center text-xs text-gray-500">&copy; 2026 OS ZA, Inc. All rights reserved.</p>
+
+    <script src="scripts/osza-common.js"></script>
+    <script src="scripts/signup.js"></script>
+</body>
+
+</html>

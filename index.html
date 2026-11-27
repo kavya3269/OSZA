@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OS ZA — Modern AI-Powered Shopping</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="styles/osza.css">
+</head>
+
+<body class="bg-white text-gray-900">
+    <!-- Hero & Navbar Wrapper -->
+    <div class="main bg-[#F5EDFF] min-h-[86vh] lg:min-h-screen w-full relative flex flex-col justify-between overflow-hidden">
+        <!-- Subtle decorative background aura -->
+        <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-purple-200/40 blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-10 -right-20 w-96 h-96 rounded-full bg-purple-300/30 blur-3xl"></div>
+
+        <!-- Navbar -->
+        <header class="relative z-30 border-b border-purple-200/60 bg-[#F5EDFF]/90 backdrop-blur-sm">
+            <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+                <div class="flex justify-between items-center gap-4">
+                    <div class="flex items-center gap-3">
+                        <button type="button" aria-label="Open menu" class="osza-mobile-menu-btn md:hidden text-xl text-gray-800 p-1.5 rounded-lg hover:bg-purple-200/50 cursor-pointer">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                        <a href="index.html" class="logo font-bold text-xl tracking-wide text-gray-900 shrink-0">
+                            OS ZA<sup>&reg;</sup>
+                        </a>
+                    </div>
+
+                    <ul class="hidden md:flex items-center gap-8 text-[15px] font-medium">
+                        <li><a href="index.html" class="text-purple-700 font-semibold transition">Home</a></li>
+                        <li><a href="products.html" class="text-gray-700 hover:text-purple-700 transition">Products</a></li>
+                        <li><a href="category.html" class="text-gray-700 hover:text-purple-700 transition">Categories</a></li>
+                    </ul>
+
+                    <!-- Quick Search (Desktop) -->
+                    <form class="osza-nav-search-form hidden lg:flex items-center bg-white/90 border border-purple-200 rounded-full px-3.5 py-1.5 w-64 focus-within:border-purple-600 focus-within:ring-2 focus-within:ring-purple-200 transition">
+                        <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs mr-2"></i>
+                        <input type="text" placeholder="Search products..." class="w-full bg-transparent text-sm outline-none placeholder:text-gray-400">
+                    </form>
+
+                    <div class="flex items-center gap-4 sm:gap-5 nav-right">
+                        <a href="wishlist.html" aria-label="Wishlist" class="relative text-gray-800 hover:text-purple-700 transition p-1">
+                            <i class="fa-regular fa-heart text-xl sm:text-2xl"></i>
+                            <span class="osza-wish-badge hidden absolute -top-1 -right-1.5 bg-purple-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                        </a>
+
+                        <a href="cart.html" aria-label="Cart" class="cart-link relative p-1 hover:opacity-80 transition">
+                            <img class="w-7 sm:w-8" src="images/cart.svg" alt="Cart">
+                            <span class="osza-cart-badge hidden absolute -top-1 -right-1.5 bg-purple-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                        </a>
+
+                        <div class="guest-links flex items-center gap-3 sm:gap-4 text-sm font-medium">
+                            <a href="login.html" class="text-gray-800 hover:text-purple-700 transition">Login</a>
+                            <a href="signup.html" class="bg-purple-600 text-white px-3.5 sm:px-4 py-2 rounded-xl hover:bg-purple-700 shadow-xs transition">
+                                Sign Up
+                            </a>
+                        </div>
+
+                        <div class="relative user-menu hidden">
+                            <button type="button" class="user-menu-btn flex items-center gap-2 bg-white/80 hover:bg-white border border-purple-200 px-3 py-1.5 rounded-full text-sm font-medium transition cursor-pointer">
+                                <i class="fa-regular fa-user text-purple-700"></i>
+                                <span class="username hidden sm:inline max-w-[110px] truncate"></span>
+                                <i class="fa-solid fa-chevron-down text-[10px] text-gray-500"></i>
+                            </button>
+                            <div class="user-dropdown hidden absolute right-0 mt-2 bg-white shadow-xl border border-purple-100 rounded-xl w-48 p-3 z-50">
+                                <p class="font-semibold text-sm text-gray-900 username px-2 py-1"></p>
+                                <hr class="my-2 border-purple-100">
+                                <a href="wishlist.html" class="block px-2 py-1.5 text-sm text-gray-700 hover:bg-[#F5EDFF] rounded-lg">My Wishlist</a>
+                                <a href="cart.html" class="block px-2 py-1.5 text-sm text-gray-700 hover:bg-[#F5EDFF] rounded-lg">My Cart</a>
+                                <button type="button" class="logout-btn w-full text-left px-2 py-1.5 text-sm text-red-600 hover:bg-red-50 rounded-lg mt-1 cursor-pointer">
+                                    Logout
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Drawer -->
+                <div class="osza-mobile-menu hidden md:hidden pt-3 pb-2 border-t border-purple-200/60 mt-3 space-y-3">
+                    <form class="osza-nav-search-form flex items-center bg-white border border-purple-200 rounded-xl px-3 py-2">
+                        <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs mr-2"></i>
+                        <input type="text" placeholder="Search products..." class="w-full bg-transparent text-sm outline-none">
+                    </form>
+                    <ul class="flex flex-col gap-2 text-sm font-medium">
+                        <li><a href="index.html" class="block px-2 py-1.5 rounded-lg bg-purple-100/70 text-purple-800">Home</a></li>
+                        <li><a href="products.html" class="block px-2 py-1.5 rounded-lg hover:bg-purple-100/50">Products</a></li>
+                        <li><a href="category.html" class="block px-2 py-1.5 rounded-lg hover:bg-purple-100/50">Categories</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <div class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col justify-center">
+            <div class="hero-sec flex items-center justify-center gap-3 sm:gap-6 lg:gap-8">
+                <div class="left-hero">
+                    <span class="text-[64px] sm:text-[130px] md:text-[190px] lg:text-[280px] xl:text-[320px] leading-none font-bold tracking-[6px] sm:tracking-[12px] text-gray-900 select-none">OS</span>
+                </div>
+                <div class="center-hero shrink-0">
+                    <img class="h-[230px] sm:h-[340px] md:h-[430px] lg:h-[520px] object-contain drop-shadow-xl" src="images/hero-pic1.png" alt="OSZA Featured Collection">
+                </div>
+                <div class="right-hero flex flex-col">
+                    <div class="right-top text-[64px] sm:text-[130px] md:text-[190px] lg:text-[280px] xl:text-[320px] leading-none font-bold tracking-[6px] sm:tracking-[12px] text-gray-900 select-none">ZA</div>
+                </div>
+            </div>
+
+            <!-- Hero CTA & Quick Info Bar -->
+            <div class="mt-6 lg:mt-2 flex flex-col lg:flex-row items-center lg:items-end justify-between gap-6">
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                    <a href="products.html" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl font-semibold text-sm shadow-sm transition flex items-center gap-2">
+                        Shop Collection
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <a href="category.html" class="bg-white/90 hover:bg-white text-gray-900 border border-purple-200 px-6 py-3 rounded-xl font-semibold text-sm transition">
+                        Explore Categories
+                    </a>
+                </div>
+
+                <div class="right-bottom flex flex-wrap justify-center gap-8 sm:gap-12 text-[13px] text-gray-800">
+                    <div class="brand flex flex-col gap-1">
+                        <span class="font-bold text-gray-900">Brands</span>
+                        <ul class="brand-ul flex flex-col gap-0.5 text-gray-600">
+                            <li><a href="products.html?q=Dior" class="hover:text-purple-700">Dior</a></li>
+                            <li><a href="products.html?q=Nivea" class="hover:text-purple-700">Nivea</a></li>
+                            <li><a href="products.html?q=Loreal" class="hover:text-purple-700">Loreal</a></li>
+                            <li><a href="products.html" class="text-purple-700 font-medium hover:underline">See all</a></li>
+                        </ul>
+                    </div>
+                    <div class="products flex flex-col gap-1">
+                        <span class="font-bold text-gray-900">Products</span>
+                        <ul class="products-ul flex flex-col gap-0.5 text-gray-600">
+                            <li><a href="products.html?q=Mascara" class="hover:text-purple-700">Mascara</a></li>
+                            <li><a href="products.html?q=Lipstick" class="hover:text-purple-700">Lipstick</a></li>
+                            <li><a href="products.html?q=Eyeshadow" class="hover:text-purple-700">Eyeshadow</a></li>
+                            <li><a href="products.html" class="text-purple-700 font-medium hover:underline">See all</a></li>
+                        </ul>
+                    </div>
+                    <div class="types flex flex-col gap-1">
+                        <span class="font-bold text-gray-900">Types</span>
+                        <ul class="types-ul flex flex-col gap-0.5 text-gray-600">
+                            <li><a href="products.html?category=Fashion%20%26%20Apparel" class="hover:text-purple-700">Fashion</a></li>
+                            <li><a href="products.html?category=Beauty%20%26%20Personal%20Care" class="hover:text-purple-700">Beauty</a></li>
+                            <li><a href="products.html?category=Home%20%26%20Kitchen" class="hover:text-purple-700">Home</a></li>
+                            <li><a href="category.html" class="text-purple-700 font-medium hover:underline">See all</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Products -->
+    <section class="products-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="products-heading flex justify-between items-center mb-7">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-wide text-gray-900">Featured Products</h2>
+                <p class="text-sm text-gray-500 mt-1">Curated picks from our latest collection</p>
+            </div>
+            <span class="text-sm sm:text-base font-semibold text-purple-700 hover:text-purple-900 see-all-products cursor-pointer flex items-center gap-1.5">
+                See all <i class="fa-solid fa-arrow-right text-xs"></i>
+            </span>
+        </div>
+        <div class="product-block grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Populated by index.js -->
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="categories-heading flex justify-between items-center mb-7">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-wide text-gray-900">Categories</h2>
+                <p class="text-sm text-gray-500 mt-1">Browse by your favorite department</p>
+            </div>
+            <a href="category.html" class="text-sm sm:text-base font-semibold text-purple-700 hover:text-purple-900 see-all flex items-center gap-1.5">
+                See all <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+        <div class="categories-block grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Populated by index.js -->
+        </div>
+    </section>
+
+    <!-- Smart Recommendations: Recommended For You -->
+    <section id="recommended-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 hidden">
+        <div class="flex justify-between items-center mb-7">
+            <div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-purple-700 bg-[#F5EDFF] px-3 py-1 rounded-full mb-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Smart Picks
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-wide text-gray-900">Recommended For You</h2>
+            </div>
+            <a href="products.html" class="text-sm font-semibold text-purple-700 hover:text-purple-900 flex items-center gap-1.5">
+                Explore more <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+        <div id="recommended-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- Smart Recommendations: Recently Viewed -->
+    <section id="recently-viewed-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 hidden">
+        <div class="flex justify-between items-center mb-7">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-wide text-gray-900">Recently Viewed</h2>
+                <p class="text-sm text-gray-500 mt-1">Pick up right where you left off</p>
+            </div>
+        </div>
+        <div id="recently-viewed-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#F5EDFF] text-gray-900 mt-12 border-t border-purple-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
+                <div>
+                    <span class="font-bold text-2xl tracking-wide">OS ZA<sup>&reg;</sup></span>
+                    <p class="text-sm text-gray-600 mt-2 max-w-xs mx-auto md:mx-0">
+                        Curated fashion, beauty, home, and lifestyle essentials with intelligent shopping assistance.
+                    </p>
+                </div>
+
+                <ul class="flex flex-wrap justify-center gap-6 text-sm font-medium">
+                    <li><a href="index.html" class="hover:text-purple-700 transition">Home</a></li>
+                    <li><a href="products.html" class="hover:text-purple-700 transition">Products</a></li>
+                    <li><a href="category.html" class="hover:text-purple-700 transition">Categories</a></li>
+                    <li><a href="cart.html" class="hover:text-purple-700 transition">Cart</a></li>
+                    <li><a href="wishlist.html" class="hover:text-purple-700 transition">Wishlist</a></li>
+                </ul>
+
+                <div class="flex justify-center md:justify-end gap-5 text-lg text-gray-700">
+                    <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-xs hover:text-purple-700 transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-xs hover:text-purple-700 transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube" class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-xs hover:text-purple-700 transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="border-t border-purple-200/70 mt-8 pt-6 text-center text-xs text-gray-600">
+                &copy; 2026 OS ZA, Inc. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/osza-common.js"></script>
+    <script src="scripts/index.js"></script>
+</body>
+
+</html>

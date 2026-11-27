@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — OS ZA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="styles/osza.css">
+</head>
+
+<body class="bg-[#FCFAFF] text-gray-900 min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-30 border-b border-purple-200/70 bg-[#F5EDFF]/95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <button type="button" aria-label="Open menu" class="osza-mobile-menu-btn md:hidden text-xl text-gray-800 p-1.5 rounded-lg hover:bg-purple-200/50 cursor-pointer">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <a href="index.html" class="logo font-bold text-xl tracking-wide text-gray-900 shrink-0">
+                        OS ZA<sup>&reg;</sup>
+                    </a>
+                </div>
+
+                <ul class="hidden md:flex items-center gap-8 text-[15px] font-medium">
+                    <li><a href="index.html" class="text-gray-700 hover:text-purple-700 transition">Home</a></li>
+                    <li><a href="products.html" class="text-gray-700 hover:text-purple-700 transition">Products</a></li>
+                    <li><a href="category.html" class="text-gray-700 hover:text-purple-700 transition">Categories</a></li>
+                </ul>
+
+                <div class="flex items-center gap-4 sm:gap-5 nav-right">
+                    <a href="wishlist.html" aria-label="Wishlist" class="relative text-gray-800 hover:text-purple-700 transition p-1">
+                        <i class="fa-regular fa-heart wishlist text-xl sm:text-2xl"></i>
+                        <span class="osza-wish-badge hidden absolute -top-1 -right-1.5 bg-purple-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </a>
+
+                    <a href="cart.html" aria-label="Cart" class="relative p-1 hover:opacity-80 transition">
+                        <img class="cart w-7 sm:w-8 cursor-pointer" src="images/cart.svg" alt="Cart">
+                        <span class="osza-cart-badge hidden absolute -top-1 -right-1.5 bg-purple-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </a>
+
+                    <div class="guest-links flex items-center gap-3 sm:gap-4 text-sm font-medium">
+                        <a href="login.html" class="text-gray-800 hover:text-purple-700 transition">Login</a>
+                        <a href="signup.html" class="bg-purple-600 text-white px-3.5 sm:px-4 py-2 rounded-xl hover:bg-purple-700 shadow-xs transition">
+                            Sign Up
+                        </a>
+                    </div>
+
+                    <div class="relative user-menu hidden">
+                        <button type="button" class="user-menu-btn flex items-center gap-2 bg-white/80 hover:bg-white border border-purple-200 px-3 py-1.5 rounded-full text-sm font-medium transition cursor-pointer">
+                            <i class="fa-regular fa-user text-purple-700"></i>
+                            <span class="username hidden sm:inline max-w-[110px] truncate"></span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-gray-500"></i>
+                        </button>
+                        <div class="user-dropdown hidden absolute right-0 mt-2 bg-white shadow-xl border border-purple-100 rounded-xl w-48 p-3 z-50">
+                            <p class="font-semibold text-sm text-gray-900 username px-2 py-1"></p>
+                            <hr class="my-2 border-purple-100">
+                            <a href="wishlist.html" class="block px-2 py-1.5 text-sm text-gray-700 hover:bg-[#F5EDFF] rounded-lg">My Wishlist</a>
+                            <a href="cart.html" class="block px-2 py-1.5 text-sm text-gray-700 hover:bg-[#F5EDFF] rounded-lg">My Cart</a>
+                            <button type="button" class="logout-btn w-full text-left px-2 py-1.5 text-sm text-red-600 hover:bg-red-50 rounded-lg mt-1 cursor-pointer">
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="osza-mobile-menu hidden md:hidden pt-3 pb-2 border-t border-purple-200/60 mt-3 space-y-2">
+                <ul class="flex flex-col gap-2 text-sm font-medium">
+                    <li><a href="index.html" class="block px-2 py-1.5 rounded-lg hover:bg-purple-100/50">Home</a></li>
+                    <li><a href="products.html" class="block px-2 py-1.5 rounded-lg hover:bg-purple-100/50">Products</a></li>
+                    <li><a href="category.html" class="block px-2 py-1.5 rounded-lg hover:bg-purple-100/50">Categories</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-8">Checkout</h1>
+
+        <div class="main flex flex-col lg:flex-row gap-10 items-start">
+            <div class="shipping-details flex-1 w-full bg-white rounded-2xl border border-purple-100 p-6 sm:p-8 flex flex-col gap-4">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Shipping Details</h2>
+
+                <input type="text" placeholder="Full Name"
+                    class="border border-gray-300 rounded-xl p-3 text-sm outline-none focus:border-purple-600 name">
+
+                <input type="email" placeholder="Email Address"
+                    class="border border-gray-300 rounded-xl p-3 text-sm outline-none focus:border-purple-600 email">
+
+                <input type="text" placeholder="Phone Number (10 digits)"
+                    class="border border-gray-300 rounded-xl p-3 text-sm outline-none focus:border-purple-600 Phone">
+
+                <textarea placeholder="Full Delivery Address"
+                    class="border border-gray-300 rounded-xl p-3 text-sm h-28 outline-none focus:border-purple-600 address"></textarea>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="text" placeholder="City"
+                        class="border border-gray-300 rounded-xl p-3 text-sm outline-none focus:border-purple-600 city">
+
+                    <input type="text" placeholder="State"
+                        class="border border-gray-300 rounded-xl p-3 text-sm outline-none focus:border-purple-600 state">
+                </div>
+
+                <input type="text" placeholder="Pincode (6 digits)"
+                    class="border border-gray-300 rounded-xl p-3 text-sm sm:w-1/2 outline-none focus:border-purple-600 pincode">
+
+                <h2 class="text-xl font-bold text-gray-900 mt-4">Payment Method</h2>
+
+                <div class="space-y-2.5 text-sm">
+                    <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-purple-100 hover:bg-[#FAF7FF]">
+                        <input type="radio" name="payment" class="accent-purple-600">
+                        <span>Cash on Delivery</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-purple-100 hover:bg-[#FAF7FF]">
+                        <input type="radio" name="payment" class="accent-purple-600">
+                        <span>UPI</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-purple-100 hover:bg-[#FAF7FF]">
+                        <input type="radio" name="payment" class="accent-purple-600">
+                        <span>Credit / Debit Card</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="order-summary w-full lg:w-88 bg-[#F5EDFF] border border-purple-200/70 rounded-2xl p-6 h-fit lg:sticky lg:top-24">
+                <h2 class="text-xl font-bold mb-6">Order Summary</h2>
+                <p class="text-sm text-gray-500">Loading order summary...</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/osza-common.js"></script>
+    <script src="scripts/checkout.js"></script>
+</body>
+
+</html>
